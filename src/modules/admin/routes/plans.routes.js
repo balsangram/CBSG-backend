@@ -10,6 +10,7 @@ import {
   createPlan,
   getAllPlans,
   getPlanById,
+  getPlanHistory,
   updatePlan,
 } from "../plans/admin-plan.controller.js";
 
@@ -136,6 +137,7 @@ router.post("/", validateMiddleware(createPlanSchema), createPlan);
  *         description: Plan not found
  */
 router.get("/:id", getPlanById);
+router.get("/:id/history", getPlanHistory);
 router.patch("/:id", validateMiddleware(updatePlanSchema), updatePlan);
 
 export default router;
